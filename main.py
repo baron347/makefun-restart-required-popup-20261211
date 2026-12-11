@@ -23,6 +23,8 @@ def main() -> None:
     text = ENTRY.strip()
     if not 1 <= len(text) <= 199:
         raise SystemExit(f"entry must be 1-199 characters, got {len(text)}")
+    if "\n" in text or "\r" in text:
+        raise SystemExit("entry must be a single line, no line breaks")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / "entry.txt"
